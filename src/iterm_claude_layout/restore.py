@@ -134,7 +134,7 @@ async def _settle(session: iterm2.Session, timeout: float = 120) -> str:
         if any("No conversation found" in line for line in lines):
             return "transcript not found"
         text = " ".join(bottom)
-        if "Enter to confirm" in text and "trust" in text.lower():
+        if "enter to confirm" in text.lower() and "trust" in text.lower():
             selected = next((line for line in bottom if line.startswith("❯")), "")
             on_yes = selected.lstrip("❯ ").lstrip("0123456789. ").startswith("Yes")
             await session.async_send_text("\r" if on_yes else "\x1b[B")
